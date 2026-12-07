@@ -1,0 +1,41 @@
+
+# Selects which experiment condition is active
+active_condition: three_humans
+
+# General experiment settings
+experiment:
+  total_rounds: 2
+  discussion_duration_seconds: 60
+
+# Defines the three available experiment conditions
+conditions:
+
+  # Condition 1: Three human participants
+  three_humans:
+    participants:
+      - id: A
+        type: human
+      - id: B
+        type: human
+      - id: C
+        type: human
+
+  # Condition 2: Two humans and one AI
+  two_humans_one_ai:
+    participants:
+      - id: A
+        type: human
+      - id: B
+        type: human
+      - id: C
+        type: ai
+
+  # Condition 3: One human and two AI agents
+  one_human_two_ai:
+    participants:
+      - id: A
+        type: human
+      - id: B
+        type: ai
+      - id: C
+        type: ai

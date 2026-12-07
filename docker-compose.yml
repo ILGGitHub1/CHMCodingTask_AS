@@ -1,0 +1,36 @@
+
+# Starts the frontend, backend and database
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Connects the backend to MongoDB
+      MONGO_URI: mongodb://database:27017
+    volumes:
+      - ./config.yml:/app/config.yml
+    depends_on:
+      - database
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  database:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      # Keeps database data after container restarts
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

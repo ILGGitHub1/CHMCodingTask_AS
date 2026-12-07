@@ -1,0 +1,334 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #202b3c;
+}
+
+/* Header */
+.header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #e5e8ef;
+}
+
+    .header h2 {
+        font-size: 21px;
+        color: #334155;
+    }
+
+    .header span {
+        color: #64748b;
+    }
+
+/* Main content */
+.main {
+    min-height: calc(100vh - 135px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Welcome and waiting room card */
+.welcome-card {
+    background: white;
+    max-width: 650px;
+    width: 100%;
+    padding: 55px 45px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.06);
+}
+
+    /* Gives the discussion card more space */
+    .welcome-card:has(.chat-messages) {
+        max-width: 850px;
+        padding: 40px;
+    }
+
+.tag {
+    color: #4169a1;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-top: 20px;
+    color: #202b3c;
+}
+
+.welcome-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Participant cards */
+.participants {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.participant {
+    background: #edf2f8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Join button */
+.join-button {
+    background: #315d91;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    .join-button:hover {
+        background: #24466f;
+    }
+
+/* Chat message area */
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px;
+    margin: 25px 0;
+    background: #f4f6fa;
+    border: 1px solid #e5e8ef;
+    border-radius: 12px;
+    text-align: left;
+}
+
+/* Individual chat messages */
+.chat-message {
+    max-width: 75%;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #e5e8ef;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+/* Aligns own messages to the right */
+.own-message {
+    align-self: flex-end;
+    background: #e3edfa;
+    border-color: #cbdcf2;
+}
+
+/* Aligns other participants' messages to the left */
+.other-message {
+    align-self: flex-start;
+}
+
+.chat-message strong {
+    color: #315d91;
+    font-size: 14px;
+}
+
+.chat-message p {
+    margin: 6px 0 0;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Message input form */
+.welcome-card form {
+    display: flex;
+    gap: 10px;
+}
+
+    .welcome-card form input {
+        flex: 1;
+        min-width: 0;
+        padding: 13px 15px;
+        background: white;
+        color: #202b3c;
+        border: 1px solid #d5dce7;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+    }
+
+        .welcome-card form input:focus {
+            border-color: #315d91;
+        }
+
+    /* Send button */
+    .welcome-card form button {
+        background: #315d91;
+        color: white;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+        .welcome-card form button:hover {
+            background: #24466f;
+        }
+
+/* Backend status */
+.welcome-card small {
+    display: block;
+    margin-top: 20px;
+    color: #8793a3;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8793a3;
+    font-size: 13px;
+}
+
+/* Adjusts the layout for smaller screens */
+@media (max-width: 600px) {
+    .welcome-card,
+    .welcome-card:has(.chat-messages) {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    .welcome-card form {
+        flex-direction: column;
+    }
+}
+
+/* Voting section */
+.voting-section {
+    margin-top: 30px;
+}
+
+.voting-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+/* Voting candidate buttons */
+.vote-option {
+    padding: 14px 25px;
+    border: 1px solid #d5dce8;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    /* Highlights the selected candidate */
+    .vote-option.selected {
+        background: #e3edfc;
+        border: 2px solid #3974c6;
+        color: #24599e;
+        font-weight: bold;
+    }
+
+    .vote-option:hover {
+        background: #edf3fc;
+    }
+
+.join-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Final winner card */
+.winner-card {
+    margin: 30px 0;
+    padding: 25px;
+    background: #edf4fc;
+    border: 1px solid #cbdcf2;
+    border-radius: 12px;
+}
+
+    .winner-card p {
+        margin: 0;
+        color: #64748b;
+    }
+
+    .winner-card h2 {
+        margin: 12px 0 0;
+        color: #315d91;
+        font-size: 30px;
+    }
+
+/* Final ranking */
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.ranking-item {
+    width: 100%;
+}
+
+.ranking-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+    .ranking-heading strong {
+        color: #202b3c;
+    }
+
+    .ranking-heading span {
+        color: #64748b;
+    }
+
+.ranking-bar {
+    width: 100%;
+    height: 12px;
+    background: #e8edf4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.ranking-fill {
+    height: 100%;
+    background: #3974c6;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.result-note {
+    margin-top: 30px;
+    font-size: 14px;
+}
